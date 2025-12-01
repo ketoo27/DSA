@@ -1,3 +1,48 @@
+/*
+    Binary Tree Implementation (Linked Structure)
+
+    This program implements a binary tree with the following major operations:
+    
+    1. Node Insertion (Level-Order Insertion)
+       - New nodes are inserted into the first available position using BFS.
+       - Ensures the tree remains as complete as possible.
+
+    2. Tree Traversals
+       - levelorder() : Returns a vector of levels using BFS.
+       - preorder()   : Root → Left → Right
+       - inorder()    : Left → Root → Right
+       - postorder()  : Left → Right → Root
+
+    3. Deletion of a Node (By Replacing With Deepest Node)
+       - Find the node that contains the target key.
+       - Find the deepest (last) node in the tree using BFS.
+       - Copy deepest node's value into the key node.
+       - Delete the deepest node.
+       - This matches the classical binary tree deletion technique (not BST deletion).
+
+    4. Height of the Tree
+       - height() returns the maximum depth of the tree.
+       - Uses recursion: height = max(leftHeight, rightHeight) + 1
+       - Height of empty tree = -1.
+
+    5. Destructor
+       - destroy() recursively deletes all nodes to prevent memory leaks.
+
+    Notes:
+    - This is not a Binary Search Tree (BST); it's a general binary tree.
+    - Insertions always maintain a complete level-order structure.
+    - Deletion replaces the target with the deepest node to preserve structure.
+
+    Time Complexity:
+       Insert:    O(n) in worst case (level-order BFS)
+       Delete:    O(n) (find key + deepest node using BFS)
+       Traversals: O(n)
+       Height:    O(n)
+
+    Space Complexity:
+       O(n) for BFS queues and recursion stacks during traversal/destruction.
+*/
+
 #include <iostream>
 #include <vector>
 #include <queue>

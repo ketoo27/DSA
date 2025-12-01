@@ -1,3 +1,37 @@
+/*
+    Program: Bracket Matching using Stack (Custom Implementation)
+
+    Description:
+    This program checks whether a given string of brackets 
+    (parentheses (), curly braces {}, and square brackets []) 
+    is balanced or not. A stack data structure is used to 
+    validate opening and closing brackets in correct order.
+
+    Key Points:
+    - A custom stack class is implemented using a dynamic array.
+    - The stack stores characters, but the underlying array is of type 'int'.
+      This is NOT an error, because characters are automatically converted 
+      to their ASCII integer values in C++. When pushed or compared, 
+      the ASCII values behave correctly.
+    - For each opening bracket ('(', '{', '['), we push it on the stack.
+    - For each closing bracket (')', '}', ']'):
+         • If the stack is empty → invalid
+         • If the top of the stack has the matching opening bracket → pop it
+         • Otherwise → invalid
+    - After scanning all characters:
+         • If the stack is empty → the string is valid
+         • Otherwise → it contains unmatched opening brackets → invalid
+
+    Example:
+        Input : "{[()]}"
+        Output: valid
+
+    This program demonstrates:
+        • Stack implementation
+        • Bracket matching algorithm
+        • Character-to-ASCII automatic conversion behavior in C++
+*/
+
 #include<iostream>
 using namespace std;
 
